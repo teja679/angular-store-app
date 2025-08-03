@@ -20,8 +20,8 @@
       </p>
       <p>{{ product.description }}</p>
       <div class="mt-3" *ngIf="product.rating">
-        <span class="badge bg-success">{{ product.rating?.rate }} ★</span>
-        <span class="ms-2 text-muted">({{ product.rating?.count }} reviews)</span>
+        <span class="badge bg-success">{{ product.rating.rate }} ★</span>
+        <span class="ms-2 text-muted">({{ product.rating.count }} reviews)</span>
       </div>
       <button class="btn btn-outline-primary mt-3" (click)="goBack()">
         Back to Products

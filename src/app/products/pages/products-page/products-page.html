@@ -1,1 +1,35 @@
-<p>products-page works!</p>
+<div class="container mt-4">
+  <div *ngIf="isLoading" class="text-center">
+    <app-loader></app-loader>
+  </div>
+
+  <app-error *ngIf="error" [message]="error"></app-error>
+
+  <div *ngIf="!isLoading && !error">
+    <div class="row mb-4">
+      <div class="col">
+        <h2 *ngIf="currentCategory">Products in {{ currentCategory }}</h2>
+        <h2 *ngIf="!currentCategory">All Products</h2>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let product of products">
+        <div class="card h-100 product-card" (click)="onProductClick(product.id)">
+          <img [src]="product.image" class="card-img-top p-3" [alt]="product.title" style="height: 200px; object-fit: contain;">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title | slice:0:50 }}{{ product.title.length > 50 ? '...' : '' }}</h5>
+            <p class="card-text text-primary font-weight-bold">
+              {{ product.price | currency:'USD':'symbol':'1.2-2' }}
+            </p>
+            <p class="card-text text-muted">{{ product.category }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="products.length === 0" class="text-center">
+      <p>No products found.</p>
+    </div>
+  </div>
+</div>

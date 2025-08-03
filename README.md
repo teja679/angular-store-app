@@ -1,59 +1,130 @@
-# AngularStoreApp
+# Angular Store App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+A modern Angular e-commerce application that displays products from the FakeStore API with a clean, responsive UI.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Product Listing**: Browse all available products with images, titles, prices, and categories
+- **Product Details**: View detailed product information including descriptions and ratings
+- **Category Filtering**: Filter products by category
+- **Responsive Design**: Mobile-friendly interface using Bootstrap
+- **Loading States**: Proper loading indicators and error handling
+- **Modern Angular**: Built with Angular 20+ using standalone components
 
-```bash
-ng serve
+## Technologies Used
+
+- **Angular 20+**: Latest version with standalone components
+- **Bootstrap 5**: For responsive UI components
+- **RxJS**: For reactive programming and HTTP requests
+- **FakeStore API**: For product data
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── interfaces/     # TypeScript interfaces
+│   │   └── services/       # API services
+│   ├── products/
+│   │   ├── components/     # Product-related components
+│   │   ├── pages/          # Page components
+│   │   └── products.module.ts
+│   ├── shared/
+│   │   └── components/     # Reusable components (Loader, Error)
+│   ├── app.component.ts
+│   ├── app.routes.ts
+│   └── app.config.ts
+└── main.ts
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js (version 18 or higher)
+- npm or yarn
 
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Development
+
+Start the development server:
 ```bash
-ng generate component component-name
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The application will be available at `http://localhost:4200`
 
+### Build
+
+Build the application for production:
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+## API Integration
 
-To build the project run:
+The application uses the [FakeStore API](https://fakestoreapi.com/) to fetch product data:
 
-```bash
-ng build
-```
+- **All Products**: `GET /products`
+- **Product by ID**: `GET /products/{id}`
+- **Categories**: `GET /products/categories`
+- **Products by Category**: `GET /products/category/{category}`
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Key Components
 
-## Running unit tests
+### Products Page
+- Displays all products in a grid layout
+- Shows product images, titles, prices, and categories
+- Handles loading and error states
+- Supports category filtering
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Product Detail
+- Shows detailed product information
+- Displays product image, title, price, description, and rating
+- Includes navigation back to products list
 
-```bash
-ng test
-```
+### Categories Page
+- Lists all available product categories
+- Clicking a category navigates to filtered products
 
-## Running end-to-end tests
+### Shared Components
+- **Loader**: Spinning indicator for loading states
+- **Error**: Error message display component
 
-For end-to-end (e2e) testing, run:
+## Routing
 
-```bash
-ng e2e
-```
+- `/products` - Main products page
+- `/products/:id` - Product detail page
+- `/products/categories` - Categories page
+- `/products/categories/:name` - Products filtered by category
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Styling
 
-## Additional Resources
+The application uses Bootstrap 5 for responsive design with custom SCSS for additional styling:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Responsive grid system
+- Card-based product layout
+- Hover effects on product cards
+- Clean navigation bar
+- Mobile-friendly design
+
+## Error Handling
+
+- HTTP request error handling with user-friendly messages
+- Loading states for better UX
+- Graceful fallbacks for missing data
+
+## Performance
+
+- Lazy loading for the products module
+- Optimized bundle sizes
+- Efficient change detection with OnPush strategy
+- Proper memory management with RxJS operators

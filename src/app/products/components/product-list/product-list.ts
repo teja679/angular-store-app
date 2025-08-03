@@ -1,12 +1,16 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Product } from '../../../core/interfaces/product';
 import { ProductService } from '../../../core/services/product';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
+import { LoaderComponent } from '../../../shared/components/loader';
+import { ErrorComponent } from '../../../shared/components/error';
 
 @Component({
   selector: 'app-product-list',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, LoaderComponent, ErrorComponent],
   templateUrl: './product-list.html',
   styleUrl: './product-list.scss'
 })

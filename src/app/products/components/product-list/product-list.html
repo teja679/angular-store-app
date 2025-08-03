@@ -12,10 +12,11 @@
         <div class="card h-100 product-card" (click)="onProductClick(product.id)">
           <img [src]="product.image" class="card-img-top p-3" [alt]="product.title" style="height: 200px; object-fit: contain;">
           <div class="card-body">
-            <h5 class="card-title">{{ product.title | truncate:50 }}</h5>
+            <h5 class="card-title">{{ product.title | slice:0:50 }}{{ product.title.length > 50 ? '...' : '' }}</h5>
             <p class="card-text text-primary font-weight-bold">
               {{ product.price | currency:'USD':'symbol':'1.2-2' }}
             </p>
+            <p class="card-text text-muted">{{ product.category }}</p>
           </div>
         </div>
       </div>
