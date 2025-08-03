@@ -1,1 +1,20 @@
-<p>categories-page works!</p>
+<div class="container mt-4">
+  <h2>Product Categories</h2>
+  
+  <div *ngIf="isLoading" class="text-center">
+    <app-loader></app-loader>
+  </div>
+
+  <app-error *ngIf="error" [message]="error"></app-error>
+
+  <div *ngIf="!isLoading && !error" class="list-group mt-3">
+    <button 
+      *ngFor="let category of categories"
+      type="button"
+      class="list-group-item list-group-item-action"
+      (click)="onCategoryClick(category)"
+    >
+      {{ category | titlecase }}
+    </button>
+  </div>
+</div>
