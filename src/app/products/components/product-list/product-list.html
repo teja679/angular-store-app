@@ -1,5 +1,7 @@
 
 <div class="container mt-4">
+  <h2 class="mb-4">All Products</h2>
+  
   <div *ngIf="isLoading" class="text-center">
     <app-loader></app-loader>
   </div>
@@ -7,8 +9,20 @@
   <app-error *ngIf="error" [message]="error"></app-error>
 
   <div *ngIf="!isLoading && !error">
-    <div class="row">
-      <div class="col-md-4 mb-4" *ngFor="let product of products">
+    <!-- Search Component -->
+    <app-search (searchChange)="onSearchChange($event)"></app-search>
+    
+    <!-- Products Count -->
+    <div class="mb-3" *ngIf="filteredProducts.length > 0">
+      <p class="text-muted">
+        Showing {{ paginatedProducts.length }} of {{ filteredProducts.length }} products
+        <span *ngIf="searchTerm"> for "{{ searchTerm }}"</span>
+      </p>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row" *ngIf="paginatedProducts.length > 0; else noProducts">
+      <div class="col-md-4 mb-4" *ngFor="let product of paginatedProducts">
         <div class="card h-100 product-card" (click)="onProductClick(product.id)">
           <img [src]="product.image" class="card-img-top p-3" [alt]="product.title" style="height: 200px; object-fit: contain;">
           <div class="card-body">
@@ -20,5 +34,24 @@
         </div>
       </div>
     </div>
+
+    <!-- Pagination -->
+    <app-pagination 
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      (pageChange)="onPageChange($event)"
+    ></app-pagination>
+
+    <!-- No Products Template -->
+    <ng-template #noProducts>
+      <div class="alert alert-info">
+        <span *ngIf="searchTerm; else noProductsDefault">
+          No products found matching "{{ searchTerm }}". Try a different search term.
+        </span>
+        <ng-template #noProductsDefault>
+          No products available at the moment.
+        </ng-template>
+      </div>
+    </ng-template>
   </div>
 </div>

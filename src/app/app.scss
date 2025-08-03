@@ -1,0 +1,55 @@
+// Global app styles
+.main-content {
+  min-height: calc(100vh - 200px); // Adjust based on navbar and footer height
+}
+
+.navbar-brand {
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease-in-out;
+  
+  &:hover {
+    color: rgba(255, 255, 255, 0.9) !important;
+  }
+  
+  &.active {
+    color: #fff !important;
+    font-weight: 600;
+  }
+}
+
+footer {
+  margin-top: auto;
+}
+
+// Utility classes
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.card {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+  
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.12);
+  }
+}
+
+// Loading and error states
+.alert {
+  border-radius: 8px;
+  border: none;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}

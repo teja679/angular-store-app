@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{{ categoryName | titlecase }} Products</h2>
+    <button class="btn btn-outline-secondary" (click)="goBackToCategories()">
+      Back to Categories
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="text-center">
+    <app-loader></app-loader>
+  </div>
+
+  <app-error *ngIf="error" [message]="error"></app-error>
+
+  <div *ngIf="!isLoading && !error">
+    <div class="row" *ngIf="products.length > 0; else noProducts">
+      <div class="col-md-4 mb-4" *ngFor="let product of products">
+        <div class="card h-100 product-card" (click)="onProductClick(product.id)">
+          <img [src]="product.image" class="card-img-top p-3" [alt]="product.title" style="height: 200px; object-fit: contain;">
+          <div class="card-body">
+            <h5 class="card-title">{{ product.title | truncate:50 }}</h5>
+            <p class="card-text text-primary font-weight-bold">
+              {{ product.price | currency:'USD':'symbol':'1.2-2' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noProducts>
+      <div class="alert alert-info">
+        No products found in this category.
+      </div>
+    </ng-template>
+  </div>
+</div>
