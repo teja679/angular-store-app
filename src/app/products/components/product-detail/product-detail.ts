@@ -1,12 +1,22 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { ProductService } from '../../../core/services/product';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { Product } from '../../../core/interfaces/product';
-import { catchError } from 'rxjs/operators';
+import { catchError, finalize } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { LoaderComponent } from '../../../shared/components/loader';
+import { ErrorComponent } from '../../../shared/components/error';
 
 @Component({
   selector: 'app-product-detail',
+  standalone: true,
+  imports: [
+    CommonModule, 
+    RouterModule,  // Added for routerLink if needed
+    LoaderComponent, 
+    ErrorComponent
+  ],
   templateUrl: './product-detail.html',
   styleUrls: ['./product-detail.scss']
 })
@@ -22,35 +32,48 @@ export class ProductDetail implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const productId = this.route.snapshot.paramMap.get('id');
-    
-    if (productId) {
-      this.loadProduct(+productId);
-    } else {
-      this.router.navigate(['/products']);
-    }
+    this.loadProductFromRoute();
   }
 
-  loadProduct(id: number): void {
+  private loadProductFromRoute(): void {
+    const productId = this.route.snapshot.paramMap.get('id');
+    
+    if (!productId || isNaN(+productId)) {
+      this.router.navigate(['/products'], { replaceUrl: true });
+      return;
+    }
+
+    this.loadProduct(+productId);
+  }
+
+  private loadProduct(id: number): void {
     this.isLoading = true;
     this.error = null;
     
     this.productService.getProductById(id).pipe(
-      catchError(() => {
-        this.error = 'Failed to load product details.';
+      catchError((err) => {
+        console.error('Product load error:', err);
+        this.error = 'Failed to load product details. Please try again later.';
         return of(null);
-      })
-    ).subscribe(product => {
-      this.product = product;
-      this.isLoading = false;
-      
-      if (!product) {
-        this.error = 'Product not found.';
+      }),
+      finalize(() => this.isLoading = false)
+    ).subscribe({
+      next: (product) => {
+        this.product = product;
+        if (!product) {
+          this.error = 'Product not found.';
+        }
+      },
+      error: () => {
+        this.error = 'An unexpected error occurred.';
       }
     });
   }
 
   goBack(): void {
-    this.router.navigate(['/products']);
+    // Using router navigation with state management
+    this.router.navigate(['/products'], {
+      state: { preserveFilters: true } // Example of state preservation
+    });
   }
 }
