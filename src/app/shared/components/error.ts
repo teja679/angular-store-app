@@ -1,4 +1,3 @@
-// shared/components/error/error.component.ts
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 

@@ -16,6 +16,5 @@ import { TruncatePipe } from './pipes/truncate-pipe';
     ErrorComponent,
     TruncatePipe
   ]
-  // No declarations array needed for standalone components
 })
 export class SharedModule { }

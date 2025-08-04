@@ -73,7 +73,7 @@ export class ProductDetail implements OnInit {
   goBack(): void {
     // Using router navigation with state management
     this.router.navigate(['/products'], {
-      state: { preserveFilters: true } // Example of state preservation
+      state: { preserveFilters: true }
     });
   }
 }

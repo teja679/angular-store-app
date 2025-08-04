@@ -1,4 +1,3 @@
-// shared/components/loader/loader.component.ts
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
